@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Piano Maestro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/@tonejs/midi"></script>
+</head>
+<body>
+    <div id="app">
+        <!-- Start & Settings Screen -->
+        <div id="setup-screen" class="screen active">
+            <div class="setup-container">
+                <h1>Piano Maestro 🎹</h1>
+                <p>Mokykitės groti Casio PX-S1100 (ar bet kuriuo MIDI pianinu)</p>
+                
+                <div class="settings-panel">
+                    <div class="setting-group">
+                        <label>Pasirinkite dainą (MIDI):</label>
+                        <select id="midi-select" class="styled-select">
+                            <option value="">-- Pasirinkite dainą --</option>
+                        </select>
+                        <input type="file" id="midi-upload" accept=".mid,.midi" style="margin-top: 0.5rem;" />
+                    </div>
+
+                    <div class="setting-group">
+                        <label for="speed-slider">Kritimo greitis:</label>
+                        <input type="range" id="speed-slider" min="1" max="10" value="4">
+                    </div>
+
+                    <div class="setting-group">
+                        <label>Žaidimo režimas:</label>
+                        <select id="hand-mode-select" class="styled-select">
+                            <option value="right">Viena ranka (Dešinė)</option>
+                            <option value="both">Dvi rankos</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-group">
+                        <label>Laikas:</label>
+                        <select id="time-select" class="styled-select">
+                            <option value="60">1 minutė</option>
+                            <option value="120">2 minutės</option>
+                            <option value="180">3 minutės</option>
+                            <option value="full">Visa daina</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-group">
+                        <label>Eiga:</label>
+                        <select id="wait-mode-select" class="styled-select">
+                            <option value="continuous">Nepertraukiamai</option>
+                            <option value="wait">Laukti teisingos natos</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="status-box" id="midi-status">
+                    Jungiamasi prie MIDI... ⏳
+                </div>
+
+                <div class="status-box" style="background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.2); margin-top: -0.5rem;">
+                    Geriausias (<span id="highscore-notes-count">7</span> natų): <strong id="highscore-display">0</strong>
+                </div>
+
+                <button id="start-btn" class="primary-btn" disabled>Pradėti Žaidimą</button>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <div class="game-header">
+                <div class="score-display">Taškai: <span id="score">0</span></div>
+                <div class="timer-display" style="font-size: 1.5rem; font-weight: 800; color: #fff;">Laikas: <span id="timer" style="color: #ef4444;">3:00</span></div>
+                <div class="combo-display">Combo: <span id="combo">0</span></div>
+                <button id="stop-btn" class="secondary-btn">Baigti</button>
+            </div>
+            
+            <div class="canvas-container">
+                <canvas id="game-canvas"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div id="highscore-overlay" class="screen" style="z-index: 999; background: rgba(0,0,0,0.9); flex-direction: column; align-items: center; justify-content: center; text-align: center;">
+        <h1 style="font-size: 4rem; color: #eab308; margin-bottom: 1rem; animation: pulse 1s infinite;">NAUJAS REKORDAS! 🎉</h1>
+        <p style="font-size: 2rem; color: #fff; margin-bottom: 2rem;">Taškai: <strong id="highscore-overlay-score">0</strong></p>
+        <button onclick="document.getElementById('highscore-overlay').classList.remove('active')" class="primary-btn">Tęsti</button>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
